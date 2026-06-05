@@ -41,35 +41,37 @@ export default function Customer() {
         </button>
       </FormGrid>
 
-      <Table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {customers.map((c) => (
-            <tr key={c.id}>
-              <td>{c.name}</td>
-              <td>
-                <Email>{c.email}</Email>
-              </td>
-              <td>
-                <DangerButton type="button" onClick={() => void removeCustomer(c.id)}>
-                  Delete
-                </DangerButton>
-              </td>
-            </tr>
-          ))}
-          {customers.length === 0 && (
+      <div style={{ overflowX: "auto" }}>
+        <Table>
+          <thead>
             <tr>
-              <td colSpan={3}>No customers yet.</td>
+              <th>Name</th>
+              <th>Email</th>
+              <th></th>
             </tr>
-          )}
-        </tbody>
-      </Table>
+          </thead>
+          <tbody>
+            {customers.map((c) => (
+              <tr key={c.id}>
+                <td>{c.name}</td>
+                <td>
+                  <Email>{c.email}</Email>
+                </td>
+                <td>
+                  <DangerButton type="button" onClick={() => void removeCustomer(c.id)}>
+                    Delete
+                  </DangerButton>
+                </td>
+              </tr>
+            ))}
+            {customers.length === 0 && (
+              <tr>
+                <td colSpan={3}>No customers yet.</td>
+              </tr>
+            )}
+          </tbody>
+        </Table>
+      </div>
     </Panel>
   );
 }

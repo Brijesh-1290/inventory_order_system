@@ -67,39 +67,41 @@ export default function Product() {
         </button>
       </FormGrid>
 
-      <Table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>SKU</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {products.map((p) => (
-            <tr key={p.id}>
-              <td>{p.name}</td>
-              <td>{p.sku}</td>
-              <td>{formatMoney(p.price)}</td>
-              <td>
-                <StockBadge $low={p.stock_quantity <= 3}>{p.stock_quantity}</StockBadge>
-              </td>
-              <td>
-                <DangerButton type="button" onClick={() => void removeProduct(p.id)}>
-                  Delete
-                </DangerButton>
-              </td>
-            </tr>
-          ))}
-          {products.length === 0 && (
+      <div style={{ overflowX: "auto" }}>
+        <Table>
+          <thead>
             <tr>
-              <td colSpan={5}>No products yet.</td>
+              <th>Name</th>
+              <th>SKU</th>
+              <th>Price</th>
+              <th>Stock</th>
+              <th></th>
             </tr>
-          )}
-        </tbody>
-      </Table>
+          </thead>
+          <tbody>
+            {products.map((p) => (
+              <tr key={p.id}>
+                <td>{p.name}</td>
+                <td>{p.sku}</td>
+                <td>{formatMoney(p.price)}</td>
+                <td>
+                  <StockBadge $low={p.stock_quantity <= 3}>{p.stock_quantity}</StockBadge>
+                </td>
+                <td>
+                  <DangerButton type="button" onClick={() => void removeProduct(p.id)}>
+                    Delete
+                  </DangerButton>
+                </td>
+              </tr>
+            ))}
+            {products.length === 0 && (
+              <tr>
+                <td colSpan={5}>No products yet.</td>
+              </tr>
+            )}
+          </tbody>
+        </Table>
+      </div>
     </Panel>
   );
 }
